@@ -1,0 +1,8 @@
+{
+    "name": "QuakeClient",
+    "creator": "chtrsgtbnnd",
+    "description": "Full-featured Quake Craft client",
+    "version": "1.0.0",
+    "entry": "index.js",
+    "requires": ["Vigilance"]
+}

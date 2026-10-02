@@ -1,0 +1,8 @@
+/// <reference types="../CTAutocomplete" />
+/// <reference lib="es2015" />
+
+import config from './config';
+
+register('command', () => config.openGUI()).setName('qc');
+
+ChatLib.chat('§7[QC] §aQuakeClient loaded. §f/qc §7to configure');
