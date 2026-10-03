@@ -2,6 +2,7 @@
 /// <reference lib="es2015" />
 
 import config from './config';
+import './features/ESP';
 
 register('command', () => config.openGUI()).setName('qc');
 
