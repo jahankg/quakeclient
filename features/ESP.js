@@ -29,5 +29,11 @@ register('renderWorld', (partialTicks) => {
         const a = color.getAlpha() / 255;
 
         RenderLib.drawEspBox(pos.x, pos.y, pos.z, W, H, r, g, b, a, true);
+
+        Tessellator.drawString(
+            e.getName() + ' §7' + Math.floor(dist) + 'm',
+            pos.x, pos.y + H + 0.25, pos.z,
+            Renderer.WHITE, true, 1, true
+        );
     }
 });
