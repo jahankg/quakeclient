@@ -27,9 +27,29 @@ class Config {
     @SliderProperty({ name: 'Near Threshold (blocks)', description: 'Distance below which the near color is used.', category: 'ESP', subcategory: 'Colors', min: 3, max: 50 })
     espNearDist = 10
 
+    // ── Aimbot ────────────────────────────────────────────────────────────────
+    @SwitchProperty({ name: 'Enable Aimbot', description: 'Smoothly track the nearest enemy in view.', category: 'Aimbot', subcategory: 'General' })
+    aimbotEnabled = true
+
+    @SwitchProperty({ name: 'Lead Prediction', description: 'Aim at predicted future position using averaged velocity.', category: 'Aimbot', subcategory: 'General' })
+    leadPredict = true
+
+    @DecimalSliderProperty({ name: 'Smoothing', description: 'Fraction of remaining angle closed per tick below snap threshold.', category: 'Aimbot', subcategory: 'Settings', min: 0.01, max: 1.0 })
+    aimbotSmooth = 0.18
+
+    @SliderProperty({ name: 'Lock FOV (°)', description: 'Only lock onto enemies within this many degrees.', category: 'Aimbot', subcategory: 'Settings', min: 5, max: 180 })
+    lockFov = 120
+
+    @SliderProperty({ name: 'Snap Threshold (°)', description: 'Angle gap above which aimbot snaps instantly. Keep low against headsnapping players.', category: 'Aimbot', subcategory: 'Settings', min: 1, max: 90 })
+    snapThreshold = 15
+
+    @DecimalSliderProperty({ name: 'Projectile Speed (blocks/tick)', description: 'Tune after testing. Controls lead prediction accuracy.', category: 'Aimbot', subcategory: 'Settings', min: 0.5, max: 15.0 })
+    projSpeed = 3.0
+
     constructor() {
         this.initialize(this);
         this.setCategoryDescription('ESP',      'See enemies and where they are looking.');
+        this.setCategoryDescription('Aimbot',   'Target tracking, lead prediction and auto-fire.');
     }
 }
 
