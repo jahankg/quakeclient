@@ -31,6 +31,9 @@ class Config {
     @SwitchProperty({ name: 'Enable Aimbot', description: 'Smoothly track the nearest enemy in view.', category: 'Aimbot', subcategory: 'General' })
     aimbotEnabled = true
 
+    @SwitchProperty({ name: 'Auto-Fire', description: 'Automatically right-click when on target.', category: 'Aimbot', subcategory: 'General' })
+    autoTrigger = true
+
     @SwitchProperty({ name: 'Lead Prediction', description: 'Aim at predicted future position using averaged velocity.', category: 'Aimbot', subcategory: 'General' })
     leadPredict = true
 
@@ -39,6 +42,9 @@ class Config {
 
     @SliderProperty({ name: 'Lock FOV (°)', description: 'Only lock onto enemies within this many degrees.', category: 'Aimbot', subcategory: 'Settings', min: 5, max: 180 })
     lockFov = 120
+
+    @SliderProperty({ name: 'Trigger FOV (°)', description: 'Auto-fire when this close to target.', category: 'Aimbot', subcategory: 'Settings', min: 1, max: 30 })
+    triggerFov = 8
 
     @SliderProperty({ name: 'Snap Threshold (°)', description: 'Angle gap above which aimbot snaps instantly. Keep low against headsnapping players.', category: 'Aimbot', subcategory: 'Settings', min: 1, max: 90 })
     snapThreshold = 15

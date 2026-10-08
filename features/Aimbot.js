@@ -3,14 +3,17 @@
 
 import config from '../config';
 import {
-    getEnemies, getAnglesTo, angleDiff, distanceTo, hasLineOfSight, isGuiOpen,
+    getEnemies, getAnglesTo, angleDiff, distanceTo, hasLineOfSight, rightClick, isGuiOpen,
     getX, getY, getZ, getLastX, getLastY, getLastZ, getYaw, getPitch, getId, setRotation,
 } from './Utils';
+import { state } from './State';
 
+const SHOOT_CD = 1050;
 const FEET_Y   = 0.1;
 const TORSO_Y  = 0.9;
 const HIST_LEN = 5; // ticks of position history for velocity averaging
 
+let lastShot       = 0;
 let lockedTargetId = null;
 
 // Per-entity position history: entityId (int) → [{x,y,z}, ...]
@@ -141,5 +144,13 @@ register('tick', () => {
 
     const angles = getAnglesTo(lead.x, aimY, lead.z);
 
-    applyRotation(angles.yaw, angles.pitch);
+    const { yawDiff, pitchDiff } = applyRotation(angles.yaw, angles.pitch);
+    if (config.autoTrigger) {
+        const onTarget = Math.sqrt(yawDiff * yawDiff + pitchDiff * pitchDiff) < config.triggerFov;
+        const now      = Date.now();
+        if (onTarget && now - lastShot >= SHOOT_CD) {
+            lastShot = now; state.lastShot = now;
+            rightClick();
+        }
+    }
 });
