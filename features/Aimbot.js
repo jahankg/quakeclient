@@ -6,6 +6,7 @@ import {
     getEnemies, getAnglesTo, angleDiff, distanceTo, hasLineOfSight, rightClick, isGuiOpen,
     getX, getY, getZ, getLastX, getLastY, getLastZ, getYaw, getPitch, getId, setRotation,
 } from './Utils';
+import * as ServerRotation from './ServerRotation';
 import { state } from './State';
 
 const SHOOT_CD = 1050;
@@ -136,21 +137,36 @@ register('tick', () => {
     }
 
     const target = getBestTarget(enemies);
-    if (!target) return;
+    if (!target) {
+        if (config.silentAim) ServerRotation.reset();
+        return;
+    }
 
     const lead = getLeadPos(target);
     const aimY = getAimY(lead.x, lead.y, lead.z);
-    if (aimY === null) return;
+    if (aimY === null) {
+        if (config.silentAim) ServerRotation.reset();
+        return;
+    }
 
     const angles = getAnglesTo(lead.x, aimY, lead.z);
 
-    const { yawDiff, pitchDiff } = applyRotation(angles.yaw, angles.pitch);
-    if (config.autoTrigger) {
-        const onTarget = Math.sqrt(yawDiff * yawDiff + pitchDiff * pitchDiff) < config.triggerFov;
-        const now      = Date.now();
-        if (onTarget && now - lastShot >= SHOOT_CD) {
+    if (config.silentAim) {
+        ServerRotation.setRotation(angles.yaw, angles.pitch);
+        const now = Date.now();
+        if (config.autoTrigger && now - lastShot >= SHOOT_CD) {
             lastShot = now; state.lastShot = now;
             rightClick();
+        }
+    } else {
+        const { yawDiff, pitchDiff } = applyRotation(angles.yaw, angles.pitch);
+        if (config.autoTrigger) {
+            const onTarget = Math.sqrt(yawDiff * yawDiff + pitchDiff * pitchDiff) < config.triggerFov;
+            const now      = Date.now();
+            if (onTarget && now - lastShot >= SHOOT_CD) {
+                lastShot = now; state.lastShot = now;
+                rightClick();
+            }
         }
     }
 });

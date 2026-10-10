@@ -31,6 +31,9 @@ class Config {
     @SwitchProperty({ name: 'Enable Aimbot', description: 'Smoothly track the nearest enemy in view.', category: 'Aimbot', subcategory: 'General' })
     aimbotEnabled = true
 
+    @SwitchProperty({ name: 'Silent Aim', description: 'Inject aim angles into outgoing packets. Client view stays on real crosshair.', category: 'Aimbot', subcategory: 'General' })
+    silentAim = false
+
     @SwitchProperty({ name: 'Auto-Fire', description: 'Automatically right-click when on target.', category: 'Aimbot', subcategory: 'General' })
     autoTrigger = true
 
