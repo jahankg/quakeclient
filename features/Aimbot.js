@@ -170,3 +170,9 @@ register('tick', () => {
         }
     }
 });
+
+register('worldLoad', () => {
+    posHistory.clear();
+    lockedTargetId = null;
+    lastShot = 0;
+});
