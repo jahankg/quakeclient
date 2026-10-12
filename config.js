@@ -27,6 +27,10 @@ class Config {
     @SliderProperty({ name: 'Near Threshold (blocks)', description: 'Distance below which the near color is used.', category: 'ESP', subcategory: 'Colors', min: 3, max: 50 })
     espNearDist = 10
 
+    // ── Aim Lines ─────────────────────────────────────────────────────────────
+    @SwitchProperty({ name: 'Enable Aim Lines', description: 'Draw a 3D line showing each enemy\'s look direction. Red = aimed at you.', category: 'ESP', subcategory: 'Aim Lines' })
+    aimLinesEnabled = true
+
     // ── Aimbot ────────────────────────────────────────────────────────────────
     @SwitchProperty({ name: 'Enable Aimbot', description: 'Smoothly track the nearest enemy in view.', category: 'Aimbot', subcategory: 'General' })
     aimbotEnabled = true
