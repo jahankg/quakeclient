@@ -59,10 +59,18 @@ class Config {
     @DecimalSliderProperty({ name: 'Projectile Speed (blocks/tick)', description: 'Tune after testing. Controls lead prediction accuracy.', category: 'Aimbot', subcategory: 'Settings', min: 0.5, max: 15.0 })
     projSpeed = 3.0
 
+    // ── Dash ─────────────────────────────────────────────────────────────────
+    @SwitchProperty({ name: 'Perpendicular Dodge', description: 'On dash, redirect 90° across enemy\'s aim line.', category: 'Dash', subcategory: 'Mode' })
+    perpDodge = true
+
+    @SwitchProperty({ name: 'Flank Orbit', description: 'On dash, redirect to enemy\'s shoulder. Alternates sides.', category: 'Dash', subcategory: 'Mode' })
+    flankOrbit = false
+
     constructor() {
         this.initialize(this);
         this.setCategoryDescription('ESP',      'See enemies and where they are looking.');
         this.setCategoryDescription('Aimbot',   'Target tracking, lead prediction and auto-fire.');
+        this.setCategoryDescription('Dash',     'Dash redirection and movement helpers.');
     }
 }
 

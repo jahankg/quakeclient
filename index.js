@@ -5,6 +5,7 @@ import config from './config';
 import './features/Aimbot';
 import './features/ESP';
 import './features/AimLines';
+import './features/DashManipulator';
 
 register('command', () => config.openGUI()).setName('qc');
 
