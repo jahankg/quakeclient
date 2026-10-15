@@ -65,6 +65,8 @@ register('tick', () => {
             newYaw = flankYaw(target);
         }
 
+        if (config.optimalAngle) newPitch = -15;
+
         if (newYaw !== savedYaw || newPitch !== savedPitch) {
             setRotation(p, newYaw, newPitch);
             restorePending  = true;

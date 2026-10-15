@@ -66,6 +66,9 @@ class Config {
     @SwitchProperty({ name: 'Flank Orbit', description: 'On dash, redirect to enemy\'s shoulder. Alternates sides.', category: 'Dash', subcategory: 'Mode' })
     flankOrbit = false
 
+    @SwitchProperty({ name: 'Optimal Launch Angle', description: 'Snap pitch to -15° on dash for maximum range.', category: 'Dash', subcategory: 'Mode' })
+    optimalAngle = false
+
     constructor() {
         this.initialize(this);
         this.setCategoryDescription('ESP',      'See enemies and where they are looking.');
