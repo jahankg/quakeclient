@@ -69,6 +69,9 @@ class Config {
     @SwitchProperty({ name: 'Optimal Launch Angle', description: 'Snap pitch to -15° on dash for maximum range.', category: 'Dash', subcategory: 'Mode' })
     optimalAngle = false
 
+    @SwitchProperty({ name: 'Auto-Bhop', description: 'Auto-jump on landing to preserve post-dash momentum.', category: 'Dash', subcategory: 'General' })
+    autoBhop = true
+
     constructor() {
         this.initialize(this);
         this.setCategoryDescription('ESP',      'See enemies and where they are looking.');

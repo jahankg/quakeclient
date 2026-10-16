@@ -13,6 +13,7 @@ let restorePending = false;
 let savedYaw       = 0;
 let savedPitch     = 0;
 let restoreTicks   = 0;
+let wasOnGround    = true;
 let flankSide      = 1;
 
 // ── Angle helpers ─────────────────────────────────────────────────────────────
@@ -84,4 +85,13 @@ register('tick', () => {
             restorePending = false;
         }
     }
+
+    // ── Auto-Bhop ─────────────────────────────────────────────────────────────
+    const onGround = p.field_70122_E;
+    if (config.autoBhop && onGround && !wasOnGround) {
+        p.field_70181_x = 0.42; // motionY
+        p.field_70160_al = true; // isAirBorne
+    }
+
+    wasOnGround = onGround;
 });
