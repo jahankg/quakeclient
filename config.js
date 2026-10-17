@@ -72,6 +72,12 @@ class Config {
     @SwitchProperty({ name: 'Auto-Bhop', description: 'Auto-jump on landing to preserve post-dash momentum.', category: 'Dash', subcategory: 'General' })
     autoBhop = true
 
+    @SwitchProperty({ name: 'Velocity Boost', description: 'Inject extra horizontal velocity on dash.', category: 'Dash', subcategory: 'Boost' })
+    velocityBoost = false
+
+    @DecimalSliderProperty({ name: 'Boost Multiplier', description: 'How much further the dash sends you.', category: 'Dash', subcategory: 'Boost', min: 1.1, max: 5.0 })
+    boostMultiplier = 2.0
+
     constructor() {
         this.initialize(this);
         this.setCategoryDescription('ESP',      'See enemies and where they are looking.');

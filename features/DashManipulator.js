@@ -41,6 +41,26 @@ function flankYaw(target) {
     return result;
 }
 
+function applyVelocityBoost(yaw, pitch) {
+    const p          = Player.getPlayer();
+    const rad        = yaw   * Math.PI / 180;
+    const pitchRad   = pitch * Math.PI / 180;
+    const horizScale = Math.cos(pitchRad);
+    const caps       = p.field_71075_bZ;
+    const base       = (caps != null && caps.func_75094_b != null) ? caps.func_75094_b() : 1;
+    const speed      = base * config.boostMultiplier;
+
+    Client.scheduleTask(1, function() {
+        const curX = p.field_70159_w;
+        const curZ = p.field_70179_y;
+        p.func_70016_h(
+            curX + (-Math.sin(rad) * horizScale * speed),
+            p.field_70181_x,
+            curZ + ( Math.cos(rad) * horizScale * speed)
+        );
+    });
+}
+
 // ── Main tick ─────────────────────────────────────────────────────────────────
 
 register('tick', () => {
@@ -73,6 +93,8 @@ register('tick', () => {
             restorePending  = true;
             restoreTicks    = 3;
         }
+
+        if (config.velocityBoost) applyVelocityBoost(newYaw, newPitch);
     }
 
     attackWasDown = attackDown;
