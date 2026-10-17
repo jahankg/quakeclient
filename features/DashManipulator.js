@@ -3,10 +3,12 @@
 
 import config from '../config';
 import {
-    getNearestEnemy, angleDiff, isGuiOpen, getSettings, keyIsDown,
-    getX, getZ, getYaw, getPitch, setRotation,
+    getNearestEnemy, getAnglesTo, angleDiff, isGuiOpen, getSettings, keyIsDown,
+    getX, getY, getZ, getYaw, getPitch, setRotation,
 } from './Utils';
 import { state } from './State';
+
+const FEET_Y = 0.1;
 
 let attackWasDown  = false;
 let restorePending = false;
@@ -99,11 +101,22 @@ register('tick', () => {
 
     attackWasDown = attackDown;
 
-    // ── Rotation restore ─────────────────────────────────────────────────────
+    // ── Rotation restore / post-dash re-aim ───────────────────────────────────
     if (restorePending) {
         restoreTicks--;
         if (restoreTicks <= 0) {
-            setRotation(p, savedYaw, savedPitch);
+            if (config.postDashReaim) {
+                // Snap to nearest enemy's feet instead of going back to saved angles
+                const target = getNearestEnemy();
+                if (target) {
+                    const angles = getAnglesTo(getX(target), getY(target) + FEET_Y, getZ(target));
+                    setRotation(p, savedYaw + angleDiff(angles.yaw, savedYaw), angles.pitch);
+                } else {
+                    setRotation(p, savedYaw, savedPitch);
+                }
+            } else {
+                setRotation(p, savedYaw, savedPitch);
+            }
             restorePending = false;
         }
     }
