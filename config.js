@@ -81,11 +81,16 @@ class Config {
     @DecimalSliderProperty({ name: 'Boost Multiplier', description: 'How much further the dash sends you.', category: 'Dash', subcategory: 'Boost', min: 1.1, max: 5.0 })
     boostMultiplier = 2.0
 
+    // ── Cooldown Bars ─────────────────────────────────────────────────────────
+    @SwitchProperty({ name: 'Enable Cooldown Bars', description: 'Show railgun and dash cooldown bars near the crosshair.', category: 'HUD', subcategory: 'General' })
+    cooldownBarsEnabled = true
+
     constructor() {
         this.initialize(this);
         this.setCategoryDescription('ESP',      'See enemies and where they are looking.');
         this.setCategoryDescription('Aimbot',   'Target tracking, lead prediction and auto-fire.');
         this.setCategoryDescription('Dash',     'Dash redirection and movement helpers.');
+        this.setCategoryDescription('HUD',      'On-screen overlays.');
     }
 }
 
