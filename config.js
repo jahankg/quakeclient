@@ -81,6 +81,10 @@ class Config {
     @DecimalSliderProperty({ name: 'Boost Multiplier', description: 'How much further the dash sends you.', category: 'Dash', subcategory: 'Boost', min: 1.1, max: 5.0 })
     boostMultiplier = 2.0
 
+    // ── Knockback Cancel ──────────────────────────────────────────────────────
+    @SwitchProperty({ name: 'Knockback Cancel', description: 'Cancel incoming velocity packets so railgun hits don\'t fling you.', category: 'Advanced', subcategory: 'General' })
+    knockbackCancel = false
+
     // ── Cooldown Bars ─────────────────────────────────────────────────────────
     @SwitchProperty({ name: 'Enable Cooldown Bars', description: 'Show railgun and dash cooldown bars near the crosshair.', category: 'HUD', subcategory: 'General' })
     cooldownBarsEnabled = true
@@ -90,6 +94,7 @@ class Config {
         this.setCategoryDescription('ESP',      'See enemies and where they are looking.');
         this.setCategoryDescription('Aimbot',   'Target tracking, lead prediction and auto-fire.');
         this.setCategoryDescription('Dash',     'Dash redirection and movement helpers.');
+        this.setCategoryDescription('Advanced', 'Packet-level features. Use with care.');
         this.setCategoryDescription('HUD',      'On-screen overlays.');
     }
 }

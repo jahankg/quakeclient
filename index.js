@@ -6,6 +6,7 @@ import './features/Aimbot';
 import './features/ESP';
 import './features/AimLines';
 import './features/DashManipulator';
+import './features/KnockbackCancel';
 import './features/Cooldowns';
 
 register('command', () => config.openGUI()).setName('qc');
