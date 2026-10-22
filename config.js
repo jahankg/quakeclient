@@ -81,6 +81,13 @@ class Config {
     @DecimalSliderProperty({ name: 'Boost Multiplier', description: 'How much further the dash sends you.', category: 'Dash', subcategory: 'Boost', min: 1.1, max: 5.0 })
     boostMultiplier = 2.0
 
+    // ── Blink ─────────────────────────────────────────────────────────────────
+    @SwitchProperty({ name: 'Enable Blink', description: 'Hold the blink key to buffer position packets, release to teleport. Bind the key in Options → Controls.', category: 'Advanced', subcategory: 'Blink' })
+    blinkEnabled = false
+
+    @SliderProperty({ name: 'Max Blink Ticks', description: 'How many ticks to buffer before auto-releasing. Higher = longer teleport but more detectable.', category: 'Advanced', subcategory: 'Blink', min: 2, max: 15 })
+    blinkMaxTicks = 8
+
     // ── Knockback Cancel ──────────────────────────────────────────────────────
     @SwitchProperty({ name: 'Knockback Cancel', description: 'Cancel incoming velocity packets so railgun hits don\'t fling you.', category: 'Advanced', subcategory: 'General' })
     knockbackCancel = false
