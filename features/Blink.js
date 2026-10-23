@@ -10,6 +10,7 @@ import config from '../config';
 // sane movement-distance anticheat threshold.
 
 const C03PacketPlayer        = Java.type('net.minecraft.network.play.client.C03PacketPlayer');
+const S08PacketPlayerPosLook = Java.type('net.minecraft.network.play.server.S08PacketPlayerPosLook');
 
 let blinking       = false;
 let buffered       = 0;    // ticks captured so far
@@ -48,6 +49,17 @@ const captureTrigger = register('packetSent', (packet, event) => {
 
     if (buffered >= config.blinkMaxTicks) stopBlink();
 }).setFilteredClass(C03PacketPlayer).unregister();
+
+// Server teleport received → abort blink to avoid desync
+register('packetReceived', () => {
+    if (blinking) stopBlink();
+}).setFilteredClass(S08PacketPlayerPosLook);
+
+register('worldLoad', () => {
+    blinking = false;
+    buffered = 0;
+    captureTrigger.unregister();
+});
 
 // Tick: poll key state (hold to blink, release to teleport)
 register('tick', () => {
