@@ -8,6 +8,7 @@ import './features/AimLines';
 import './features/DashManipulator';
 import './features/KnockbackCancel';
 import './features/Blink';
+import './features/StrafeRandomizer';
 import './features/Cooldowns';
 
 register('command', () => config.openGUI()).setName('qc');

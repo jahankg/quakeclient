@@ -88,6 +88,13 @@ class Config {
     @SliderProperty({ name: 'Max Blink Ticks', description: 'How many ticks to buffer before auto-releasing. Higher = longer teleport but more detectable.', category: 'Advanced', subcategory: 'Blink', min: 2, max: 15 })
     blinkMaxTicks = 8
 
+    // ── Strafe Randomizer ─────────────────────────────────────────────────────
+    @SwitchProperty({ name: 'Enable Strafe Randomizer', description: 'Randomly switches left/right strafe to make movement unpredictable.', category: 'Advanced', subcategory: 'Strafe' })
+    strafeEnabled = false
+
+    @SliderProperty({ name: 'Strafe Interval (ticks)', description: 'How often the strafe direction randomizes.', category: 'Advanced', subcategory: 'Strafe', min: 2, max: 30 })
+    strafeInterval = 8
+
     // ── Knockback Cancel ──────────────────────────────────────────────────────
     @SwitchProperty({ name: 'Knockback Cancel', description: 'Cancel incoming velocity packets so railgun hits don\'t fling you.', category: 'Advanced', subcategory: 'General' })
     knockbackCancel = false
