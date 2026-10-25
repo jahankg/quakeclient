@@ -99,6 +99,16 @@ class Config {
     @SwitchProperty({ name: 'Knockback Cancel', description: 'Cancel incoming velocity packets so railgun hits don\'t fling you.', category: 'Advanced', subcategory: 'General' })
     knockbackCancel = false
 
+    // ── Minimap ───────────────────────────────────────────────────────────────
+    @SwitchProperty({ name: 'Enable Minimap', description: 'Show a player-facing radar with enemy positions and aim directions.', category: 'Minimap', subcategory: 'General' })
+    minimapEnabled = true
+
+    @SliderProperty({ name: 'Map Size (px)', description: 'Width and height of the minimap in pixels.', category: 'Minimap', subcategory: 'General', min: 60, max: 200 })
+    minimapSize = 120
+
+    @SliderProperty({ name: 'Map Range (blocks)', description: 'World radius shown on the minimap.', category: 'Minimap', subcategory: 'General', min: 20, max: 150 })
+    minimapRange = 60
+
     // ── Cooldown Bars ─────────────────────────────────────────────────────────
     @SwitchProperty({ name: 'Enable Cooldown Bars', description: 'Show railgun and dash cooldown bars near the crosshair.', category: 'HUD', subcategory: 'General' })
     cooldownBarsEnabled = true
@@ -109,6 +119,7 @@ class Config {
         this.setCategoryDescription('Aimbot',   'Target tracking, lead prediction and auto-fire.');
         this.setCategoryDescription('Dash',     'Dash redirection and movement helpers.');
         this.setCategoryDescription('Advanced', 'Packet-level features. Use with care.');
+        this.setCategoryDescription('Minimap',  'Radar and kill scoreboard.');
         this.setCategoryDescription('HUD',      'On-screen overlays.');
     }
 }

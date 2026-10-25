@@ -1,0 +1,107 @@
+/// <reference types="../../CTAutocomplete" />
+/// <reference lib="es2015" />
+
+import config from '../config';
+import { getEnemies, getX, getZ, getYaw, getName } from './Utils';
+
+// ── Position ──────────────────────────────────────────────────────────────────
+const pos = { x: 10, y: 40 };
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+// Project world-space offset (dx, dz) to minimap pixel offset.
+// Minimap is player-facing-up: player's forward direction points to top of map.
+function worldToMap(dx, dz, playerYawDeg, halfSize, range) {
+    const yr  = playerYawDeg * Math.PI / 180;
+    // dot with player's right and forward vectors
+    const mapX =  dx * Math.cos(yr) + dz * Math.sin(yr);   // right
+    const mapZ = -dx * Math.sin(yr) + dz * Math.cos(yr);   // forward (up on screen)
+    const scale = halfSize / range;
+    return {
+        sx: mapX * scale,
+        sy: -mapZ * scale, // screen Y grows downward, map "up" = negative sy
+    };
+}
+
+// Draw a filled square using Renderer
+function dot(color, cx, cy, r) {
+    Renderer.drawRect(color, cx - r, cy - r, r * 2, r * 2);
+}
+
+// Draw a 1-px line via a sequence of dots (no GL11 needed)
+function mapLine(color, x1, y1, x2, y2) {
+    const steps = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));
+    if (steps === 0) return;
+    for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        Renderer.drawRect(color, Math.round(x1 + (x2 - x1) * t), Math.round(y1 + (y2 - y1) * t), 1, 1);
+    }
+}
+
+// ── Render ────────────────────────────────────────────────────────────────────
+
+register('renderOverlay', () => {
+    if (!config.minimapEnabled || !World.getWorld()) return;
+    drawMap();
+});
+
+function drawMap() {
+    const size     = config.minimapSize;
+    const range    = config.minimapRange;
+    const half     = size / 2;
+    const ox       = pos.x; // top-left of map
+    const oy       = pos.y;
+    const cx       = ox + half;     // center X
+    const cy       = oy + half;     // center Y
+
+    const playerYaw = Player.getYaw();
+
+    // ── Background ────────────────────────────────────────────────────────────
+    Renderer.drawRect(Renderer.color(0, 0, 0, 180), ox, oy, size, size);
+    // Border
+    Renderer.drawRect(Renderer.color(80, 80, 80, 220), ox,          oy,          size, 1);
+    Renderer.drawRect(Renderer.color(80, 80, 80, 220), ox,          oy + size - 1, size, 1);
+    Renderer.drawRect(Renderer.color(80, 80, 80, 220), ox,          oy,          1,    size);
+    Renderer.drawRect(Renderer.color(80, 80, 80, 220), ox + size - 1, oy,        1,    size);
+
+    // North tick (always top-center after rotation)
+    Renderer.drawRect(Renderer.color(200, 200, 200, 150), cx - 1, oy, 2, 4);
+
+    // ── Enemies ───────────────────────────────────────────────────────────────
+    const enemies = World.getWorld() ? getEnemies() : [];
+
+    for (const e of enemies) {
+        const dx = getX(e) - Player.getX();
+        const dz = getZ(e) - Player.getZ();
+        const { sx, sy } = worldToMap(dx, dz, playerYaw, half, range);
+
+        // Clamp to map bounds (with 3px margin)
+        const ex = Math.max(ox + 3, Math.min(ox + size - 3, cx + sx));
+        const ey = Math.max(oy + 3, Math.min(oy + size - 3, cy + sy));
+
+        const dist  = Math.sqrt(dx * dx + dz * dz);
+        const color = dist < config.espNearDist
+            ? Renderer.color(255, 140, 0, 255)
+            : Renderer.color(255, 60,  60, 255);
+
+        dot(color, ex, ey, 3);
+
+        // Aim direction arrow (10 px long on map)
+        const eyawRad   = getYaw(e) * Math.PI / 180;
+        const eyawWorld = { x: -Math.sin(eyawRad), z: Math.cos(eyawRad) };
+        const { sx: asx, sy: asy } = worldToMap(eyawWorld.x * 8, eyawWorld.z * 8, playerYaw, half, range);
+        const ax2 = ex + asx, ay2 = ey + asy;
+
+        // Clamp arrow endpoint too
+        const ax2c = Math.max(ox + 1, Math.min(ox + size - 1, ax2));
+        const ay2c = Math.max(oy + 1, Math.min(oy + size - 1, ay2));
+        mapLine(Renderer.color(255, 255, 100, 200), ex, ey, ax2c, ay2c);
+
+        // Name tag above dot
+        const name = getName(e);
+        Renderer.drawString(name, ex - Renderer.getStringWidth(name) / 2, ey - 10);
+    }
+
+    // ── Player dot (center) ───────────────────────────────────────────────────
+    dot(Renderer.color(100, 220, 255, 255), cx, cy, 3);
+}

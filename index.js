@@ -10,6 +10,7 @@ import './features/KnockbackCancel';
 import './features/Blink';
 import './features/StrafeRandomizer';
 import './features/Cooldowns';
+import './features/Minimap';
 
 register('command', () => config.openGUI()).setName('qc');
 
