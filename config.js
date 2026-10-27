@@ -109,6 +109,12 @@ class Config {
     @SliderProperty({ name: 'Map Range (blocks)', description: 'World radius shown on the minimap.', category: 'Minimap', subcategory: 'General', min: 20, max: 150 })
     minimapRange = 60
 
+    @ButtonProperty({ name: 'Move Minimap', description: 'Click to drag the minimap to a new position.', category: 'Minimap', subcategory: 'General', placeholder: 'Move' })
+    openMinimapGui() {
+        // Required lazily: Minimap imports this config
+        require('./features/Minimap').openEdit();
+    }
+
     // ── Cooldown Bars ─────────────────────────────────────────────────────────
     @SwitchProperty({ name: 'Enable Cooldown Bars', description: 'Show railgun and dash cooldown bars near the crosshair.', category: 'HUD', subcategory: 'General' })
     cooldownBarsEnabled = true

@@ -4,8 +4,39 @@
 import config from '../config';
 import { getEnemies, getX, getZ, getYaw, getName } from './Utils';
 
-// ── Position ──────────────────────────────────────────────────────────────────
-const pos = { x: 10, y: 40 };
+// ── Position (drag in /qc map, saved to data.json) ────────────────────────────
+const MODULE = 'QuakeClient';
+const DATA   = 'data.json';
+
+const pos = (() => {
+    try { return Object.assign({ x: 10, y: 40 }, JSON.parse(FileLib.read(MODULE, DATA) || '{}').minimap); }
+    catch (e) { return { x: 10, y: 40 }; }
+})();
+
+function savePos() {
+    FileLib.write(MODULE, DATA, JSON.stringify({ minimap: pos }, null, 4));
+}
+
+export const mapGui = new Gui();
+let dragOffset = null;
+
+mapGui.registerClicked((mx, my, button) => {
+    const size = config.minimapSize;
+    if (button === 0 && mx >= pos.x && mx <= pos.x + size && my >= pos.y && my <= pos.y + size) {
+        dragOffset = { x: mx - pos.x, y: my - pos.y };
+    }
+});
+mapGui.registerMouseDragged((mx, my) => {
+    if (!dragOffset) return;
+    pos.x = Math.max(0, Math.min(Renderer.screen.getWidth()  - config.minimapSize, mx - dragOffset.x));
+    pos.y = Math.max(0, Math.min(Renderer.screen.getHeight() - config.minimapSize, my - dragOffset.y));
+});
+mapGui.registerMouseReleased(() => { dragOffset = null; });
+mapGui.registerClosed(() => { dragOffset = null; savePos(); });
+mapGui.registerDraw(() => {
+    drawMap();
+    Renderer.drawString('§7Drag the minimap, then press §fEsc', pos.x, pos.y + config.minimapSize + 4);
+});
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -42,6 +73,7 @@ function mapLine(color, x1, y1, x2, y2) {
 
 register('renderOverlay', () => {
     if (!config.minimapEnabled || !World.getWorld()) return;
+    if (mapGui.isOpen()) return; // drawn by the edit GUI instead
     drawMap();
 });
 
@@ -105,3 +137,6 @@ function drawMap() {
     // ── Player dot (center) ───────────────────────────────────────────────────
     dot(Renderer.color(100, 220, 255, 255), cx, cy, 3);
 }
+
+// Open minimap edit mode via command
+export function openEdit() { mapGui.open(); }

@@ -12,6 +12,13 @@ import './features/StrafeRandomizer';
 import './features/Cooldowns';
 import './features/Minimap';
 
-register('command', () => config.openGUI()).setName('qc');
+register('command', function(sub) {
+    if (sub === 'map') {
+        const { openEdit } = require('./features/Minimap');
+        openEdit();
+    } else {
+        config.openGUI();
+    }
+}).setName('qc');
 
-ChatLib.chat('§7[QC] §aQuakeClient loaded. §f/qc §7to configure');
+ChatLib.chat('§7[QC] §aQuakeClient loaded. §f/qc §7config · §f/qc map §7move minimap');
