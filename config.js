@@ -109,6 +109,9 @@ class Config {
     @SliderProperty({ name: 'Map Range (blocks)', description: 'World radius shown on the minimap.', category: 'Minimap', subcategory: 'General', min: 20, max: 150 })
     minimapRange = 60
 
+    @SwitchProperty({ name: 'Show Scoreboard', description: 'Show kill counts below the minimap.', category: 'Minimap', subcategory: 'General' })
+    minimapScoreboard = true
+
     @ButtonProperty({ name: 'Move Minimap', description: 'Click to drag the minimap to a new position.', category: 'Minimap', subcategory: 'General', placeholder: 'Move' })
     openMinimapGui() {
         // Required lazily: Minimap imports this config

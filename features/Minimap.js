@@ -34,7 +34,7 @@ mapGui.registerMouseDragged((mx, my) => {
 mapGui.registerMouseReleased(() => { dragOffset = null; });
 mapGui.registerClosed(() => { dragOffset = null; savePos(); });
 mapGui.registerDraw(() => {
-    drawMap();
+    drawMap(true);
     Renderer.drawString('§7Drag the minimap, then press §fEsc', pos.x, pos.y + config.minimapSize + 4);
 });
 
@@ -69,15 +69,28 @@ function mapLine(color, x1, y1, x2, y2) {
     }
 }
 
+// ── Scoreboard ────────────────────────────────────────────────────────────────
+
+function getScoreboardEntries() {
+    try {
+        // Sidebar lines, highest score first
+        return Scoreboard.getLines(true)
+            .map(s => ({ name: s.getName(), score: s.getPoints() }))
+            .filter(s => !ChatLib.removeFormatting(s.name).startsWith('#'));
+    } catch (e) {
+        return [];
+    }
+}
+
 // ── Render ────────────────────────────────────────────────────────────────────
 
 register('renderOverlay', () => {
     if (!config.minimapEnabled || !World.getWorld()) return;
     if (mapGui.isOpen()) return; // drawn by the edit GUI instead
-    drawMap();
+    drawMap(false);
 });
 
-function drawMap() {
+function drawMap(editing) {
     const size     = config.minimapSize;
     const range    = config.minimapRange;
     const half     = size / 2;
@@ -136,6 +149,25 @@ function drawMap() {
 
     // ── Player dot (center) ───────────────────────────────────────────────────
     dot(Renderer.color(100, 220, 255, 255), cx, cy, 3);
+
+    // ── Scoreboard below map ──────────────────────────────────────────────────
+    if (config.minimapScoreboard && !editing) {
+        const entries = getScoreboardEntries();
+        const sbTop   = oy + size + 4;
+        const sbW     = size;
+
+        const shown   = entries.slice(0, 10);
+        Renderer.drawRect(Renderer.color(0, 0, 0, 160), ox, sbTop, sbW, 12 + shown.length * 10);
+
+        // Title
+        Renderer.drawString('§eKills', ox + 4, sbTop + 2);
+
+        shown.forEach(function(entry, idx) {
+            const lineY = sbTop + 12 + idx * 10;
+            const label = '§7' + (idx + 1) + '. §f' + entry.name + ' §a' + entry.score;
+            Renderer.drawString(label, ox + 4, lineY);
+        });
+    }
 }
 
 // Open minimap edit mode via command
