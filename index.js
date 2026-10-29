@@ -2,6 +2,7 @@
 /// <reference lib="es2015" />
 
 import config from './config';
+import './features/Keybinds';
 import './features/Aimbot';
 import './features/ESP';
 import './features/AimLines';
@@ -21,4 +22,4 @@ register('command', function(sub) {
     }
 }).setName('qc');
 
-ChatLib.chat('§7[QC] §aQuakeClient loaded. §f/qc §7config · §f/qc map §7move minimap');
+ChatLib.chat('§7[QC] §aQuakeClient loaded. §f/qc §7config · §f/qc map §7move minimap · rebind keys in Options → Controls → QuakeClient');
