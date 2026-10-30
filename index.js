@@ -12,6 +12,7 @@ import './features/Blink';
 import './features/StrafeRandomizer';
 import './features/Cooldowns';
 import './features/Minimap';
+import './features/HUD';
 
 register('command', function(sub) {
     if (sub === 'map') {
