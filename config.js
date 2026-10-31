@@ -48,6 +48,9 @@ class Config {
     @SwitchProperty({ name: 'Auto-Fire', description: 'Automatically right-click when on target.', category: 'Aimbot', subcategory: 'General' })
     autoTrigger = true
 
+    @SwitchProperty({ name: 'Require Railgun', description: 'Only aim while holding a railgun.', category: 'Aimbot', subcategory: 'General' })
+    requireRailgun = true
+
     @SwitchProperty({ name: 'Lead Prediction', description: 'Aim at predicted future position using averaged velocity.', category: 'Aimbot', subcategory: 'General' })
     leadPredict = true
 

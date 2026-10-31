@@ -120,6 +120,12 @@ function applyRotation(targetYaw, targetPitch) {
     return { yawDiff, pitchDiff };
 }
 
+// Quakecraft railguns are hoes
+function holdingRailgun() {
+    const item = Player.getHeldItem();
+    return item != null && /_hoe$/.test(item.getRegistryName());
+}
+
 // ── Main tick ─────────────────────────────────────────────────────────────────
 
 register('tick', () => {
@@ -136,7 +142,7 @@ register('tick', () => {
         if (!enemies.find(e => getId(e) === id)) posHistory.delete(id);
     }
 
-    const target = getBestTarget(enemies);
+    const target = (config.requireRailgun && !holdingRailgun()) ? null : getBestTarget(enemies);
     if (!target) {
         if (config.silentAim) ServerRotation.reset();
         return;
