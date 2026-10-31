@@ -14,6 +14,13 @@ import {
 @Vigilant('QuakeClient', '§fQuakeClient')
 class Config {
 
+    // ── Targeting ─────────────────────────────────────────────────────────────
+    @SwitchProperty({ name: 'Ignore Teammates', description: 'Skip players on your team in team modes.', category: 'General', subcategory: 'Targeting' })
+    ignoreTeammates = true
+
+    @SwitchProperty({ name: 'Ignore Invisible', description: 'Skip invisible players (spectators, potion effects).', category: 'General', subcategory: 'Targeting' })
+    ignoreInvisible = true
+
     // ── ESP ───────────────────────────────────────────────────────────────────
     @SwitchProperty({ name: 'Enable ESP', description: 'Draw bounding boxes on enemies through walls.', category: 'ESP', subcategory: 'General' })
     espEnabled = true
@@ -124,6 +131,7 @@ class Config {
 
     constructor() {
         this.initialize(this);
+        this.setCategoryDescription('General',  'Which players count as targets.');
         this.setCategoryDescription('ESP',      'See enemies and where they are looking.');
         this.setCategoryDescription('Aimbot',   'Target tracking, lead prediction and auto-fire.');
         this.setCategoryDescription('Dash',     'Dash redirection and movement helpers.');

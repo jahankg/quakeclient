@@ -5,6 +5,8 @@
 // their SRG names. Everything that touches them goes through the helpers below
 // so the rest of the module stays readable.
 
+import config from '../config';
+
 const mc = Client.getMinecraft();
 
 const Vec3       = Java.type('net.minecraft.util.Vec3');
@@ -24,6 +26,7 @@ export const getEyeHeight = (e) => e.func_70047_e();  // getEyeHeight()
 export const getId       = (e) => e.func_145782_y(); // getEntityId()
 export const getName     = (e) => e.func_70005_c_(); // getName()
 export const isDead      = (e) => e.field_70128_L;   // isDead
+export const isInvisible = (e) => e.func_82150_aj();  // isInvisible()
 
 export function setRotation(e, yaw, pitch) {
     e.field_70177_z = yaw;
@@ -50,12 +53,16 @@ export function rightClick() {
 export function getEnemies() {
     const world = getTheWorld();
     if (!world) return [];
+    const self = Player.getPlayer();
     const selfName = Player.getName();
     const list = world.field_73010_i; // playerEntities
     const out = [];
     for (let i = 0; i < list.size(); i++) {
         const e = list.get(i);
-        if (getName(e) !== selfName && !isDead(e)) out.push(e);
+        if (getName(e) === selfName || isDead(e)) continue;
+        if (config.ignoreTeammates && self && self.func_142014_c(e)) continue; // isOnSameTeam
+        if (config.ignoreInvisible && isInvisible(e)) continue;
+        out.push(e);
     }
     return out;
 }
