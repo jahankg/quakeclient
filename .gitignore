@@ -1,2 +1,15 @@
+# Editors
 .idea/
+.vscode/
+*.swp
+
+# OS
 .DS_Store
+Thumbs.db
+
+# Misc
+node_modules/
+*.log
+
+# Local module data (minimap position)
+data.json
