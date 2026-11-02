@@ -170,5 +170,11 @@ function drawMap(editing) {
     }
 }
 
+export function resetPos() {
+    pos.x = 10;
+    pos.y = 40;
+    savePos();
+}
+
 // Open minimap edit mode via command
 export function openEdit() { mapGui.open(); }

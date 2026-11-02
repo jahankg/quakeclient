@@ -132,6 +132,10 @@ class Config {
     @SwitchProperty({ name: 'Enable Cooldown Bars', description: 'Show railgun and dash cooldown bars near the crosshair.', category: 'HUD', subcategory: 'General' })
     cooldownBarsEnabled = true
 
+    // ── Status HUD ────────────────────────────────────────────────────────────
+    @SwitchProperty({ name: 'Enable Status HUD', description: 'Show which modules are on in the top-left corner.', category: 'HUD', subcategory: 'General' })
+    hudEnabled = true
+
     constructor() {
         this.initialize(this);
         this.setCategoryDescription('General',  'Which players count as targets.');

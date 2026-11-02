@@ -25,6 +25,7 @@ const keys = {
     strafe:         bind('Toggle Strafe Randomizer',Keyboard.KEY_NONE),
     cooldowns:      bind('Toggle Cooldown Bars',    Keyboard.KEY_NONE),
     postDashReaim:  bind('Toggle Post-Dash Re-aim', Keyboard.KEY_NONE),
+    hud:            bind('Toggle Status HUD',       Keyboard.KEY_NONE),
 };
 
 setBlinkKey(keys.blink);
@@ -49,6 +50,7 @@ register('tick', () => {
     if (keys.strafe.isPressed())        tog('strafeEnabled',    'Strafe randomizer');
     if (keys.cooldowns.isPressed())     tog('cooldownBarsEnabled','Cooldown bars');
     if (keys.postDashReaim.isPressed()) tog('postDashReaim',    'Post-dash re-aim');
+    if (keys.hud.isPressed())           tog('hudEnabled',       'Status HUD');
 
     // Dash modes mutually exclusive
     if (keys.perpDodge.isPressed()) {

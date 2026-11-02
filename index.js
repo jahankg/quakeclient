@@ -18,9 +18,12 @@ register('command', function(sub) {
     if (sub === 'map') {
         const { openEdit } = require('./features/Minimap');
         openEdit();
+    } else if (sub === 'reset') {
+        require('./features/Minimap').resetPos();
+        ChatLib.chat('§7[QC] §fMinimap position reset.');
     } else {
         config.openGUI();
     }
 }).setName('qc');
 
-ChatLib.chat('§7[QC] §aQuakeClient loaded. §f/qc §7config · §f/qc map §7move minimap · rebind keys in Options → Controls → QuakeClient');
+ChatLib.chat('§7[QC] §aQuakeClient loaded. §f/qc §7config · §f/qc map §7move minimap · §f/qc reset §7reset it · rebind keys in Options → Controls → QuakeClient');

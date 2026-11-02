@@ -13,6 +13,8 @@ function dashLabel() {
 }
 
 register('renderOverlay', () => {
+    if (!config.hudEnabled) return;
+
     const lines = [
         '§7[QC] §fAimbot:' + on(config.aimbotEnabled) +
         '  §fSilent:'      + on(config.silentAim) +
